@@ -53,7 +53,6 @@ export default function Review() {
                                 <p><strong>Language:</strong> {post.language}</p>
                                 <p><strong>Code:</strong></p>
                                 <pre>{truncateCode(post.code)}</pre>
-                                {/* Dacă vrei să afișezi și nota de review, o poți face astfel */}
                                 <p><strong>Review Note:</strong>{post.reviewNote ? post.reviewNote : " 0"}</p>
                                 <p><strong>Review Text:</strong>{post.reviewText ? truncateCode(post.reviewText) : " "}</p>
                             </div>
