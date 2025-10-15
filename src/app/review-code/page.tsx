@@ -3,8 +3,20 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
+interface Post{
+    id: number,
+    code: string,
+    submittedBy: string,
+    language: string,
+    reviewedBy: string,
+    reviewNote: number,
+    reviewText: string,
+    createdAt: Date,
+    reviewedAt: Date,
+  }
+
 export default function Review() {
-    const [posts, setPosts] = useState<any[]>([]); // Asigură-te că ai setat un tip corect pentru state
+    const [posts, setPosts] = useState<Post[]>([]); // Asigură-te că ai setat un tip corect pentru state
     const router = useRouter();
     async function getToReview() {
         const res = await fetch('/api/get-reviews', {
@@ -34,7 +46,7 @@ export default function Review() {
             </div>
             <div>
                 {posts.length > 0 ? (
-                    posts.map((post: any, index: number) => (
+                    posts.map((post, index: number) => (
                         <div key={index} id={`post-${index}`} className="my-4 bg-gray-200 pl-25 py-10">
                             <div>
                                 <p><strong>Code submitted by:</strong> {post.submittedBy}</p>

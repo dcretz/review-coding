@@ -31,7 +31,7 @@ export default function Dashboard(){
             setCountRev(rev.length); // Set the count of reviews
         }
 
-        const totalGrades = sub.reduce((acc: { sum: number, count: number }, submission: any) => {
+        const totalGrades = sub.reduce((acc: { sum: number, count: number }, submission: { reviewNote: number; }) => {
             if (submission.reviewNote > 0) {
                 acc.sum += submission.reviewNote;  // Adaugă reviewNote la suma totală
                 acc.count += 1; // Crește contorul de submission valid
@@ -48,7 +48,7 @@ export default function Dashboard(){
         if (session?.data?.user?.email) {
             getSubmis();
         }
-    }, [session?.data?.user?.email]); // Dependency array ensures it runs when session changes
+    }, [session]); // Dependency array ensures it runs when session changes
 
 
     return(

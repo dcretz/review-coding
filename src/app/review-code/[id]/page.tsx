@@ -23,7 +23,7 @@ export default function ReviewPost() {
     language: string,
     reviewedBy: string,
     reviewNote: number,
-    reviewText: String,
+    reviewText: string,
     createdAt: Date,
     reviewedAt: Date,
   }>();
@@ -65,7 +65,7 @@ export default function ReviewPost() {
         }
   useEffect( ()=>{
     getSubmis();
-  },[])
+  })
   return (
     <div className='p-4'>
         {post && (
